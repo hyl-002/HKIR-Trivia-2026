@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1728">
+  <title>浪琴香港國際賽事快問快答</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="questions.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <section id="landing" class="landing-card" aria-labelledby="landingTitle">
+      <div class="landing-art">
+        <img src="assets/race-day.webp" alt="" width="1600" height="900">
+        <div class="venue"><span>賽事途程</span><span>歷屆冠軍</span></div>
+      </div>
+      <div class="landing-main">
+        <div class="landing-hero">
+          <p class="event-name" lang="en">Longines Hong Kong International Races Quiz</p>
+          <h1 id="landingTitle">浪琴香港國際賽事<br>快問快答</h1>
+          <p class="intro">不限時。答啱題數越多越好，同分就鬥快。</p>
+        </div>
+        <form id="badgeForm" class="badge-box">
+          <label for="badgeInput">Badge Number</label>
+          <input id="badgeInput" placeholder="例如 123456" maxlength="32"
+            autocomplete="off" autocapitalize="off" spellcheck="false" required>
+          <p id="badgeMessage" class="form-message hidden" role="alert"></p>
+          <button type="submit" class="primary">查看規則 <span aria-hidden="true">→</span></button>
+        </form>
+        <p id="demoNote" class="demo-note hidden">試玩模式 · 可重玩，成績只在本頁顯示</p>
+      </div>
+    </section>
+
+    <section id="game" class="card hidden" aria-labelledby="gameTitle">
+      <p class="event-name" lang="en">Longines Hong Kong International Races Quiz</p>
+      <h1 id="gameTitle">浪琴香港國際賽事快問快答</h1>
+
+      <div class="top-bar">
+        <div class="status-box"><span class="status-label">答啱題數</span><strong id="score">0</strong></div>
+        <div class="status-box"><span class="status-label">答題用時</span><strong id="gameTime">0.0 秒</strong></div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-heading">
+          <div class="question-number">第 <span id="questionNo">1</span> / <span id="questionTotal"></span> 題</div>
+          <progress id="questionProgress" value="1" aria-label="答題進度"></progress>
+        </div>
+        <img id="questionImage" class="question-image hidden" alt="題目附圖">
+        <h2 id="questionText" class="question" tabindex="-1"></h2>
+      </div>
+      <div id="options" class="options"></div>
+      <div id="resultPopup" class="popup feedback hidden" role="status" aria-live="polite">
+        <div class="popup-box">
+          <p id="popupTitle" class="result-title"></p>
+          <p class="feedback-answer">正確答案 <strong id="correctAnswerText"></strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="end" class="card end-card hidden" aria-labelledby="endTitle">
+      <p class="event-name" lang="en">Longines Hong Kong International Races Quiz</p>
+      <h1 id="endTitle" tabindex="-1">挑戰完成</h1>
+      <p class="badge-summary">Badge Number <span id="finalBadge"></span></p>
+      <dl class="final-stats">
+        <div><dt>答啱題數</dt><dd id="finalScore"></dd></div>
+        <div><dt>答題用時</dt><dd id="finalTime"></dd></div>
+        <div><dt>最長連續答啱</dt><dd id="bestStreak"></dd></div>
+      </dl>
+      <p id="submitStatus" class="submit-status" role="status"></p>
+      <button id="retrySubmit" class="secondary hidden" type="button">重新提交</button>
+      <button id="playAgain" class="primary" type="button">返回首頁 <span aria-hidden="true">→</span></button>
+    </section>
+  </main>
+
+  <dialog id="rulesPopup" aria-labelledby="rulesTitle">
+    <div class="popup-box">
+      <h2 id="rulesTitle" class="result-title">遊戲規則</h2>
+      <ul class="rules-text">
+        <li>每局答完全部題目，開局會重新打亂題目順序。</li>
+        <li>答啱得 1 分，答錯唔扣分。</li>
+        <li>不限時，由首題開始計時，答完最後一題停錶。答案提示時間唔計。</li>
+        <li>答啱題數越多排名越高。同分時，用時較短排先。</li>
+        <li id="attemptRule">每位同事最多兩次挑戰，取排名較高嗰次成績。</li>
+      </ul>
+      <button id="startGame" class="primary" type="button">開始答題 <span aria-hidden="true">→</span></button>
+      <form method="dialog"><button class="secondary" type="submit">返回</button></form>
+    </div>
+  </dialog>
+
+  <dialog id="loadingOverlay" aria-labelledby="loadingTitle">
+    <div class="popup-box loading-box">
+      <h2 id="loadingTitle"></h2>
+      <p id="loadingText"></p>
+    </div>
+  </dialog>
+</body>
+</html>
