@@ -221,7 +221,12 @@ progress::-moz-progress-bar { background: #ad874b; }
   text-align: left;
 }
 
-.options button:hover:not(:disabled) { border-color: #ae8c52; background: #f0eadc; }
+
+/* Touch browsers can keep :hover at the tap position after a question changes. */
+@media (hover: hover) and (pointer: fine) {
+  .options button:hover:not(:disabled) { border-color: #ae8c52; background: #f0eadc; }
+}
+
 .option-letter {
   display: grid;
   flex: 0 0 28px;
