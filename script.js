@@ -1,5 +1,5 @@
 // Leave empty for demo play. Set to the HKIR Apps Script /exec URL for official scores.
-const API_URL = "";
+const API_URL = "https://script.google.com/macros/s/AKfycbzmn2lhUD8LLS5KTexA5TenJjuFHB6QNa91LiZZ0zVRojV2BY4HxBCDxwoT6dW6DKoI4Q/exec";
 const QUIZ_ID = "hkir";
 const ANSWER_FEEDBACK_MS = 900;
 
